@@ -1,0 +1,327 @@
+:root {
+  --sky: #4fc3f7;
+  --sky-deep: #0487c7;
+  --river: #0aa6d6;
+  --foam: #eefbff;
+  --forest: #176b4f;
+  --forest-light: #3fa66b;
+  --leaf: #7ac957;
+  --gold: #ffc83d;
+  --ink: #10262c;
+  --muted: #5a7680;
+  --panel: rgba(255, 255, 255, 0.88);
+  --shadow: 0 22px 70px rgba(5, 70, 84, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.2) 32%),
+    radial-gradient(circle at 12% 12%, rgba(122, 201, 87, 0.28), transparent 28%),
+    linear-gradient(135deg, #d9f5ff 0%, #94ddf5 36%, #69c5df 52%, #b5e9cb 100%);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(1500px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.stage-panel,
+.info-panel {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.stage-panel {
+  min-width: 0;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.festival-name {
+  margin: 0 0 5px;
+  color: var(--forest);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.7rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+  color: #063847;
+}
+
+.sound-button {
+  width: 44px;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--forest);
+  cursor: pointer;
+}
+
+.sound-button[aria-pressed="false"] {
+  background: #7b8c91;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hud-item {
+  min-width: 0;
+  border-radius: 8px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(231, 249, 255, 0.88));
+  border: 1px solid rgba(4, 135, 199, 0.16);
+}
+
+.hud-item span,
+.score-card span,
+.mission-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hud-item strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--forest);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.river-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  min-height: 430px;
+  background: #8fe5fb;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: min(68vh, 680px);
+  min-height: 430px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(90deg, rgba(7, 61, 70, 0.68), rgba(12, 111, 129, 0.24));
+  color: white;
+}
+
+.start-overlay.is-hidden {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.overlay-content {
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.overlay-content h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 3.3rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.overlay-content p:not(.badge) {
+  margin: 14px auto 22px;
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.55;
+}
+
+.primary-action {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 22px;
+  color: #063847;
+  background: var(--gold);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(255, 200, 61, 0.28);
+}
+
+.info-panel {
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.score-card,
+.mission-box,
+.festival-copy {
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid rgba(16, 38, 44, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.score-card {
+  min-height: 88px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.score-card strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.score-card.golden {
+  background: linear-gradient(135deg, rgba(255, 200, 61, 0.94), rgba(255, 242, 178, 0.95));
+}
+
+.score-card.eel {
+  background: linear-gradient(135deg, rgba(63, 166, 107, 0.22), rgba(226, 246, 233, 0.95));
+}
+
+.score-card.fish {
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.25), rgba(236, 251, 255, 0.95));
+}
+
+.festival-copy {
+  margin-top: auto;
+  background: linear-gradient(180deg, rgba(23, 107, 79, 0.94), rgba(11, 90, 101, 0.94));
+  color: white;
+}
+
+.festival-copy h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+
+.festival-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.55;
+}
+
+.mission-box strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 980px) {
+  .game-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .info-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .festival-copy {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .game-shell {
+    width: min(100vw - 18px, 1500px);
+    padding: 9px 0;
+  }
+
+  .stage-panel,
+  .info-panel {
+    padding: 10px;
+  }
+
+  .topbar {
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .hud,
+  .info-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-item {
+    padding: 10px;
+  }
+
+  .hud-item strong {
+    font-size: 1.32rem;
+  }
+
+  #gameCanvas {
+    height: 62vh;
+    min-height: 390px;
+  }
+
+  .score-card,
+  .mission-box,
+  .festival-copy {
+    padding: 12px;
+  }
+}

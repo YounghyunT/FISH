@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>탐진강 황금물고기 잡기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="stage-panel" aria-label="탐진강 황금물고기 잡기 게임">
+        <div class="topbar">
+          <div>
+            <p class="festival-name">장흥군 물축제 홍보 게임</p>
+            <h1>탐진강 황금물고기 잡기</h1>
+          </div>
+          <button class="sound-button" type="button" id="soundToggle" aria-pressed="true" title="효과음 켜기/끄기">♪</button>
+        </div>
+
+        <div class="hud" aria-live="polite">
+          <div class="hud-item">
+            <span>점수</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-item">
+            <span>남은 시간</span>
+            <strong id="timeLeft">45</strong>
+          </div>
+          <div class="hud-item">
+            <span>콤보</span>
+            <strong id="combo">x1</strong>
+          </div>
+          <div class="hud-item">
+            <span>최고 기록</span>
+            <strong id="bestScore">0</strong>
+          </div>
+        </div>
+
+        <div class="river-wrap">
+          <canvas id="gameCanvas" width="1180" height="680" aria-label="탐진강에서 물고기를 클릭해 잡는 게임판"></canvas>
+          <div class="start-overlay" id="overlay">
+            <div class="overlay-content">
+              <p class="badge">Tamjingang Water Festival</p>
+              <h2 id="overlayTitle">맑은 탐진강에서 황금물고기를 찾아보세요</h2>
+              <p id="overlayText">물고기는 빠르게, 장어는 침착하게, 황금물고기는 놓치지 말고 클릭하세요.</p>
+              <button class="primary-action" type="button" id="startButton">게임 시작</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-panel" aria-label="게임 정보">
+        <div class="score-card golden">
+          <span>황금물고기</span>
+          <strong>+120</strong>
+        </div>
+        <div class="score-card eel">
+          <span>장어</span>
+          <strong>+55</strong>
+        </div>
+        <div class="score-card fish">
+          <span>탐진강 물고기</span>
+          <strong>+20</strong>
+        </div>
+
+        <div class="festival-copy">
+          <h2>시원한 장흥의 여름</h2>
+          <p>스카이 블루 물결과 포레스트 그린 강변을 배경으로, 축제장에 온 듯 가볍게 즐기는 클릭 게임입니다.</p>
+        </div>
+
+        <div class="mission-box">
+          <span>오늘의 미션</span>
+          <strong id="missionText">황금물고기 3마리 잡기</strong>
+        </div>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
